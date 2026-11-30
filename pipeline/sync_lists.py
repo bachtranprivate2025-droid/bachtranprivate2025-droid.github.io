@@ -11,7 +11,7 @@ import json, os, sys
 H = os.path.dirname(os.path.abspath(__file__)) + "/"
 W = json.load(open(H + "conf/watchlists.json"))
 IDX = json.load(open(H + "conf/idx.json")); V30 = set(IDX["VN30"].split()); V100 = set(IDX["VN100"].split())
-WL = ["Stage 2-2", "Stage 1-2 (Emerging)", "Stage 0-1 (W-D MA10)", "VN RVOL"]
+WL = ["Current Position", "Stage 2-2", "Stage 1-2 (Emerging)", "Stage 0-1 (W-D MA10)", "VN RVOL"]
 MAN = "Bổ sung (anh thêm)"
 # mã mới: (tên, sàn, ICB, ngành, mã mẫu, nhóm ngành, icb khác mã mẫu?)
 NEWINFO = {
@@ -56,8 +56,31 @@ NEWINFO = {
  "FIR": ("Địa ốc First Real", "HOSE", "8633", "Bất động sản", "PDR", "BĐS dân cư", False),
  "PGV": ("Tổng Công ty Phát điện 3", "HOSE", "7535", "Sản xuất & Phân phối Điện", "POW", "Điện · năng lượng", False),
  "TCO": ("Janus Group", "HOSE", "3573", "Nuôi trồng nông & hải sản", "ANV", "Thủy sản · nông nghiệp", False),
+ "ABB": ("Ngân hàng An Bình", "UPCOM", "8355", "Ngân hàng", "MSB", "Ngân hàng", False),
+ "KLB": ("KienlongBank", "HOSE", "8355", "Ngân hàng", "MSB", "Ngân hàng", False),
+ "VAB": ("Ngân hàng Việt Á", "HOSE", "8355", "Ngân hàng", "MSB", "Ngân hàng", False),
+ "BMS": ("Chứng khoán Bảo Minh", "UPCOM", "8777", "Môi giới chứng khoán", "VCI", "Chứng khoán", False),
+ "HTN": ("Hưng Thịnh Incons", "HOSE", "8633", "Bất động sản", "PDR", "BĐS dân cư", False),
+ "IDC": ("IDICO", "HNX", "8633", "Bất động sản", "KBC", "BĐS KCN", False),
+ "PVS": ("DVKT Dầu khí PTSC", "HNX", "0573", "Thiết bị, dịch vụ dầu khí", "PVD", "Dầu khí", False),
+ "PVC": ("Hóa chất và DV Dầu khí", "HNX", "0573", "Thiết bị, dịch vụ dầu khí", "PVD", "Dầu khí", False),
+ "CTI": ("Cường Thuận IDICO", "HOSE", "2357", "Xây dựng & Hạ tầng", "CTD", "Xây dựng · hạ tầng", False),
+ "DPG": ("Tập đoàn Đạt Phương", "HOSE", "2357", "Xây dựng & Hạ tầng", "CTD", "Xây dựng · hạ tầng", False),
+ "CCC": ("Xây Dựng CDC", "HOSE", "2357", "Xây dựng & Hạ tầng", "CTD", "Xây dựng · hạ tầng", False),
+ "HID": ("Halcom Vietnam", "HOSE", "2357", "Xây dựng & Hạ tầng", "CTD", "Xây dựng · hạ tầng", False),
+ "TV1": ("Tư vấn XD Điện 1", "UPCOM", "2791", "Dịch vụ hỗ trợ kinh doanh", "CTD", "Xây dựng · hạ tầng", True),
+ "VGS": ("Ống thép Việt Đức", "HNX", "1757", "Thép", "HSG", "Thép", False),
+ "TNI": ("Tập đoàn Thành Nam", "HOSE", "1757", "Thép", "HSG", "Thép", False),
+ "MSR": ("Masan High-Tech Materials", "UPCOM", "1775", "Khai khoáng", "DGC", "Khoáng sản · than", True),
+ "VTZ": ("Nhựa Việt Thành", "HNX", "1353", "Hóa chất cơ bản", "BMP", "Nhựa · bao bì", True),
+ "DRC": ("Cao su Đà Nẵng", "HOSE", "3357", "Lốp xe", "GEE", "Ô tô · cơ khí", True),
+ "CTF": ("City Auto", "HOSE", "3353", "Ô tô", "GEE", "Ô tô · cơ khí", True),
+ "QNS": ("Đường Quảng Ngãi", "UPCOM", "3577", "Thực phẩm", "VNM", "Đường", False),
+ "VGI": ("Đầu tư Quốc tế Viettel", "UPCOM", "6575", "Viễn thông di động", "MFS", "Viễn thông · dịch vụ kỹ thuật", False),
+ "DAH": ("Tập đoàn Khách sạn Đông Á", "HOSE", "5753", "Khách sạn", "VPL", "Du lịch · khách sạn", True),
 }
-NEWG = {"Ô tô · cơ khí": dict(etf=["XLY"], comm=[], note="")}
+NEWG = {"Ô tô · cơ khí": dict(etf=["XLY"], comm=[], note=""),
+        "Du lịch · khách sạn": dict(etf=["PEJ"], comm=[], note="PEJ = Invesco Leisure & Entertainment")}
 L0 = json.load(open(H + "lists121.json"))
 man = {t for t, v in L0.items() if MAN in v}
 L = {}

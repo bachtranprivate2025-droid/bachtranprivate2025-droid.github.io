@@ -660,6 +660,15 @@ EVTOP.sort(key=lambda x: x["ex"] or "9")
 data["eventsMeta"] = {"asof": EVJ.get("asof"), "top": EVTOP, "next": BC.get("next", "")}
 
 data["earnMeta"] = dict(asof="2026-10-28", vniW=VNIW, n=len(rows), out=sum(1 for r in rows if r.get("earn", {}).get("q3")))
+# ---- Ngành theo VN Sector Rotation: ICB cấp 2 = 2 số đầu ICB4 + "00" ----
+ROTF = "/home/claude/VN-SECTOR-ROTATION-CLAUDE/data/rotation.json"
+_R = json.load(open(ROTF))
+ROTSNAP = {"asOf": _R["asOf"], "main": [dict(code=x["code"], name=x["name"], rank=x["rank"], rotation=x["rotation"], strength=x["strength"],
+           catalystConfirmed=bool(x.get("catalystConfirmed")), rsW=x.get("rsW"), rsM=x.get("rsM"), score=x.get("score")) for x in _R["main"]]}
+_codes = {x["code"] for x in ROTSNAP["main"]}
+for r in rows:
+    r["icb2"] = str(r["icb"])[:2] + "00"
+    assert r["icb2"] in _codes, (r["t"], r["icb"])
 blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 lines[111] = PRE + blob + "</script>"
 html = "\n".join(lines)
@@ -936,6 +945,34 @@ rep("+setupCell(r)+", "+setupCell(r)+earnCell(r)+")
 rep('<option value="liqScore">', '<option value="earnScore">KQKD quý (đã ra Q3, tăng mạnh + tăng tốc trước)</option><option value="liqScore">')
 rep("+setupSummary()+", "+setupSummary()+earnSummary()+")
 rep("</style>", ".evbox{margin-top:6px;padding-top:5px;border-top:1px dashed #444}.evh{font-size:11px;color:#aaa;margin-bottom:2px}.ev{font-size:11.5px;line-height:1.35;margin:1px 0}.evCash{color:#9fe3b9}.evStock{color:#f3d58a}.evRights{color:#f5a3a3}.evBctc{color:#bbb}th.earn,td.earn{min-width:230px;width:230px}.etag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:3px;margin-bottom:3px}.eOut{background:#1d3a2a;color:#9fe3b9}.eWait{background:#2a2a2a;color:#bbb}.elab{font-size:12px;margin:2px 0}.esvg{display:block;margin:3px 0}.eBar{fill:#5a7fa8}.eLast{fill:var(--yellow)}.eNeg{fill:var(--red)}\n</style>")
+SEC_JS = r"""const ROTSNAP=@ROTSNAP@;
+  let ROT=ROTSNAP,ROTSRC="snap",ROTM={};
+  const rotIdx=()=>{ROTM={};for(const s of ROT.main)ROTM[s.code]=s;};rotIdx();
+  const secOf=r=>ROTM[r.icb2]||null;
+  const secStrong=s=>!!s&&(s.rank<=8||(/Leading/.test(s.rotation)&&s.catalystConfirmed));
+  const tkStrong=r=>{ensureBest();return !!(r.bestStr||r.bestVol||r.bestSV||r.bestBoth);};
+  const secSS=r=>tkStrong(r)&&secStrong(secOf(r));
+  const secCT=r=>{const s=secOf(r);if(!s||!/Weakening|Lagging/.test(s.rotation))return false;ensureBest();return (r.rs??0)>=80||!!r.bestStr;};
+  const phCls=p=>/Leading/.test(p)?"phL":/Improving/.test(p)?"phI":/Weakening/.test(p)?"phW":/Lagging/.test(p)?"phG":"phN";
+  const dmR=s=>s?s.slice(8,10)+"/"+s.slice(5,7):"–";
+  const sgn1=v=>v==null?"–":(v>0?"+":"")+Number(v).toFixed(1);
+  const secCell=r=>{const s=secOf(r);if(!s)return '<td class="sec"><span class="muted">–</span></td>';
+    return '<td class="sec"><div><b>#'+s.rank+'</b> '+esc(s.name)+(s.catalystConfirmed?' <b class="up" title="Catalyst ngành đã xác nhận">✓</b>':'')+'</div><span class="ph '+phCls(s.rotation)+'">'+esc(s.rotation)+'</span><div class="sstr" title="Độ mạnh ngành '+s.strength+'/5">'+"●".repeat(s.strength)+"○".repeat(Math.max(0,5-s.strength))+' <span class="note">'+s.strength+'/5</span></div><div class="note">RS ngành W '+sgn1(s.rsW)+' · M '+sgn1(s.rsM)+'</div>'+(secSS(r)?'<div class="sflag sfOk">🧭 Mã mạnh · ngành mạnh</div>':'')+(secCT(r)?'<div class="sflag sfCt">⚠ Ngược ngành</div>':'')+'</td>';};
+  const secSumHtml=()=>{const ss=rows.filter(secSS),ct=rows.filter(secCT),top=ROT.main.slice().sort((a,b)=>a.rank-b.rank).slice(0,8);
+    return '<b>Ngành · VN Sector Rotation</b> <span class="note">('+(ROTSRC==="live"?"🟢 live":"snapshot lúc build")+' · chốt '+dmR(ROT.asOf)+')</span><div class="note" style="margin:3px 0">Top 8: '+top.map(s=>'#'+s.rank+' '+esc(s.name)+(s.catalystConfirmed?' ✓':'')).join(' · ')+'</div><div style="margin:4px 0">🧭 <b>Mã mạnh · ngành mạnh ('+ss.length+')</b>: '+(ss.length?ss.sort((a,b)=>secOf(a).rank-secOf(b).rank).map(r=>'<b>'+r.t+'</b> <span class="note">#'+secOf(r).rank+'</span>').join(' · '):'<span class="note">chưa có mã</span>')+'</div><div style="margin:4px 0">⚠ <b>Ngược ngành ('+ct.length+')</b>: '+(ct.length?ct.map(r=>'<b>'+r.t+'</b> <span class="note">'+esc(secOf(r).name)+' · RS '+(r.rs??"–")+'</span>').join(' · '):'<span class="note">không có</span>')+'</div><div class="note">Mã mạnh = Best strength / volume (top 30). Ngành mạnh = top 8 hoặc Leading có catalyst ✓. Ngược ngành = RS rating ≥ 80 hoặc Best strength nhưng ngành đang Weakening/Lagging. Ngành = ICB cấp 2 (2 số đầu ICB4). Trên GitHub Pages, số ngành tự lấy bản mới nhất của VN Sector Rotation; bản artifact dùng snapshot lúc build.</div>';};
+  function secSummary(){return '<div class="allocation setupbox" id="secSum"></div>';}
+  const updSec=()=>{const el=document.querySelector("#secSum");if(el)el.innerHTML=secSumHtml();};setTimeout(updSec,0);
+  const slimRot=j=>({asOf:j.asOf,main:j.main.map(s=>({code:s.code,name:s.name,rank:s.rank,rotation:s.rotation,strength:s.strength,catalystConfirmed:!!s.catalystConfirmed,rsW:s.rsW,rsM:s.rsM,score:s.score}))});
+  if(/github\.io$/.test(location.hostname)){fetch("/VN-SECTOR-ROTATION-CLAUDE/data/rotation.json",{cache:"no-store"}).then(x=>x.ok?x.json():null).then(j=>{if(j&&Array.isArray(j.main)&&j.main.length&&(j.asOf||"")>=(ROT.asOf||"")){ROT=slimRot(j);ROTSRC="live";rotIdx();render();}}).catch(()=>{});}
+  """.replace("@ROTSNAP@", json.dumps(ROTSNAP, ensure_ascii=False).replace("</", "<\\/"))
+rep("rows = DATA.rows;", "rows = DATA.rows;\n  " + SEC_JS)
+rep("function render() {", "function render() {updSec();")
+rep('<th class="setup">Hạng setup TA</th>', '<th class="sec">Ngành (rotation)</th><th class="setup">Hạng setup TA</th>')
+rep("+setupCell(r)+earnCell(r)+", "+secCell(r)+setupCell(r)+earnCell(r)+")
+rep("+setupSummary()+earnSummary()+", "+setupSummary()+secSummary()+earnSummary()+")
+rep('<option value="sv">🚀 Strength + Volume (giao nhau)</option></select>', '<option value="sv">🚀 Strength + Volume (giao nhau)</option><option value="ss">🧭 Mã mạnh · ngành mạnh</option><option value="ct">⚠ Ngược ngành (RS cao, ngành Weakening/Lagging)</option></select>')
+rep('||(v==="sv"&&r.bestSV);}', '||(v==="sv"&&r.bestSV)||(v==="ss"&&secSS(r))||(v==="ct"&&secCT(r));}')
+rep("</style>", ".sec{min-width:150px;max-width:180px}.sstr{color:#e8c25a;font-size:12px;letter-spacing:1px;margin-top:3px}.phN{background:#2a2a2a;color:#ccc}.sflag{font-size:11.5px;font-weight:700;margin-top:4px;padding:1px 6px;border-radius:3px;display:inline-block}.sfOk{background:#1d3a2a;color:#9fe3b9}.sfCt{background:#4d3216;color:#ffc27a}\n</style>")
 sys.path.insert(0, RUN + "q3"); import legend as _lg
 import re as _re
 _mpp = _re.search(r"'<details><summary>Phương pháp điểm.*?</details>'\+\n", html, _re.S)

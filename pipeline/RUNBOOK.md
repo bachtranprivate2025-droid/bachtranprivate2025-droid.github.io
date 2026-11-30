@@ -68,3 +68,10 @@ Thêm vào `lists121.json` + các file tuần (như stage4 cũ). Cho store: FinL
 - FinLens research_list_reports(ticker, limit=1..2) cho từng mã -> pipeline/conf/research_list.txt (T|id|date|src|title).
 - Đọc research_read_report (1-2 trang) cho nhóm A+/A/B gần A và báo cáo mới -> pipeline/conf/research.json (tag, view, tp, cat, risk). Báo cáo <04/10 hiển thị "cũ".
 - Kiểm tra nội dung khớp mã (LPB 2/11 thực ra là báo cáo TCH).
+
+## Cột Ngành (VN Sector Rotation) — từ 30/11
+- Trước build: `git -C /home/claude/VN-SECTOR-ROTATION-CLAUDE pull` (clone nếu chưa có: github.com/bachtranprivate2025-droid/VN-SECTOR-ROTATION-CLAUDE). build.py đọc `data/rotation.json` làm snapshot nhúng vào HTML.
+- ICB cấp 2 = 2 số đầu ICB4 + "00"; build assert mọi mã đều khớp 1 trong 19 ngành.
+- Trên GitHub Pages trang tự fetch `/VN-SECTOR-ROTATION-CLAUDE/data/rotation.json` (cùng origin), dùng bản live nếu asOf ≥ snapshot.
+- Lọc: `ss` = Mã mạnh · ngành mạnh (Best str/vol + ngành top 8 hoặc Leading ✓); `ct` = Ngược ngành (RS ≥ 80 hoặc Best str, ngành Weakening/Lagging).
+- Thêm ngày mới vào store: chèn các phiên còn thiếu vào `store/daily.json` dates TRƯỚC sync_lists/ingest; VN30/VNINDEX lấy TV ohlcv nếu FinLens không có.
