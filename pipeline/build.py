@@ -979,6 +979,17 @@ rep("+setupSummary()+earnSummary()+", "+setupSummary()+secSummary()+earnSummary(
 rep('<option value="sv">🚀 Strength + Volume (giao nhau)</option></select>', '<option value="sv">🚀 Strength + Volume (giao nhau)</option><option value="ss">🧭 Mã mạnh · ngành mạnh</option><option value="ct">⚠ Ngược ngành (RS cao, ngành Weakening/Lagging)</option></select>')
 rep('||(v==="sv"&&r.bestSV);}', '||(v==="sv"&&r.bestSV)||(v==="ss"&&secSS(r))||(v==="ct"&&secCT(r));}')
 rep("</style>", ".sec{min-width:150px;max-width:180px}.sstr{color:#e8c25a;font-size:12px;letter-spacing:1px;margin-top:3px}.phN{background:#2a2a2a;color:#ccc}.sflag{font-size:11.5px;font-weight:700;margin-top:4px;padding:1px 6px;border-radius:3px;display:inline-block}.sfOk{background:#1d3a2a;color:#9fe3b9}.sfCt{background:#4d3216;color:#ffc27a}\n</style>")
+# ---- Best smart money NN + TD (30/11) ----
+rep('r.bestSV=r.bestStr&&r.bestVol;});', 'r.bestSV=r.bestStr&&r.bestVol;});'
+    + 'const smPctF=r=>r.smart!=null&&r.val10>0?r.smart/r.val10*100:null;'
+    + 'const smDaysF=r=>{const a=r.seriesNN||[],b=r.seriesTD||[];if(!a.length)return null;let n=0;a.forEach((v,i)=>{if((v||0)+(b[i]||0)>0)n++;});return n/a.length*100;};'
+    + 'rows.forEach(r=>{r.smPct=smPctF(r);r.smDays=smDaysF(r);});'
+    + 'const pSA=pctOf(rows.map(r=>r.smart)),pSP=pctOf(rows.map(r=>r.smPct));'
+    + 'rows.forEach(r=>{r.smScore=r.smart>0?wavg([[pSA(r.smart),.4],[pSP(r.smPct),.4],[r.smDays,.2]]):null;});'
+    + 'top("smScore",30,r=>r.smScore!=null);rows.forEach(r=>{r.bestSm=!!r.top_smScore;r.bestSSm=r.bestStr&&r.bestSm;});')
+rep('if(r.bestCb)b.push("📊 Best CB");}if(r.bic)', 'if(r.bestCb)b.push("📊 Best CB");}if(r.bestSm)b.push("💰 Best smart money");if(r.bic)')
+rep('<option value="ss">🧭 Mã mạnh · ngành mạnh</option>', '<option value="sm">💰 Best smart money (top 30 NN + TD 10 phiên)</option><option value="ssm">💪💰 Strength + Smart money (giao nhau)</option><option value="ss">🧭 Mã mạnh · ngành mạnh</option>')
+rep('||(v==="ct"&&secCT(r));}', '||(v==="ct"&&secCT(r))||(v==="sm"&&r.bestSm)||(v==="ssm"&&r.bestSSm);}')
 sys.path.insert(0, RUN + "q3"); import legend as _lg
 import re as _re
 _mpp = _re.search(r"'<details><summary>Phương pháp điểm.*?</details>'\+\n", html, _re.S)
