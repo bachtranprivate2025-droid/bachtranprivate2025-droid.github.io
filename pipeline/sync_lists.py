@@ -15,6 +15,13 @@ WL = ["Current Position", "Stage 2-2", "Stage 1-2 (Emerging)", "Stage 0-1 (W-D M
 MAN = "Bổ sung (anh thêm)"
 # mã mới: (tên, sàn, ICB, ngành, mã mẫu, nhóm ngành, icb khác mã mẫu?)
 NEWINFO = {
+ "CIG": ("Xây dựng COMA 18", "HOSE", "2357", "Xây dựng", "CTI", "Xây dựng · hạ tầng", False),
+ "HCD": ("SX và Thương mại HCD", "HOSE", "1353", "Nhựa, cao su & sợi", "BMP", "Nhựa · bao bì", True),
+ "NAG": ("Tập đoàn Nagakawa", "HNX", "2733", "Hàng điện & điện tử", "GEE", "Thiết bị điện · điện tử", True),
+ "OPC": ("Dược phẩm OPC", "HOSE", "4577", "Dược phẩm", "DBD", "Dược · y tế", False),
+ "SGT": ("Sài Gòn Telecom", "HOSE", "9535", "Internet", "CMG", "Công nghệ thông tin", True),
+ "TDP": ("Công ty Thuận Đức", "HOSE", "2723", "Containers & Đóng gói", "BMP", "Nhựa · bao bì", True),
+ "TIG": ("Tập đoàn Đầu tư Thăng Long", "HNX", "8633", "Bất động sản", "PDR", "BĐS dân cư", False),
  "HHS": ("Đầu tư DV Hoàng Huy", "HOSE", "3353", "Sản xuất ô tô", "GEE", "Ô tô · cơ khí", True),
  "SBG": ("Cơ khí Công nghệ cao Siba", "HOSE", "2727", "Công nghiệp phức hợp", "GEE", "Ô tô · cơ khí", True),
  "VC3": ("Tập đoàn Nam Mê Kông", "HNX", "8637", "Tư vấn, môi giới BĐS", "DXS", "BĐS dân cư", False),

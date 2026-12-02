@@ -172,3 +172,11 @@ DRC|NONE:-:chưa kéo
 HID|NONE:-:chưa kéo
 QNS|NONE:-:chưa kéo
 PVC|NONE:-:chưa kéo
+CIG|NONE:-:chưa kéo
+TIG|NONE:-:chưa kéo
+HCD|NONE:-:chưa kéo
+OPC|NONE:-:chưa kéo
+NAG|NONE:-:chưa kéo
+SGT|NONE:-:chưa kéo
+TDP|NONE:-:chưa kéo
+TLD|NONE:-:chưa kéo

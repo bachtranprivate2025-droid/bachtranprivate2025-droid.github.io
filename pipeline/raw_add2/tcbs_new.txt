@@ -172,3 +172,11 @@ DRC None None None None None None None
 HID None None None None None None None
 QNS None None None None None None None
 PVC None None None None None None None
+CIG None None None None None None None
+TIG None None None None None None None
+HCD None None None None None None None
+OPC None None None None None None None
+NAG None None None None None None None
+SGT None None None None None None None
+TDP None None None None None None None
+TLD None None None None None None None

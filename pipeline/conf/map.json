@@ -110,7 +110,8 @@
     "NTL",
     "KHG",
     "FIR",
-    "FIR"
+    "FIR",
+    "TIG"
    ],
    "etf": [
     "CBOE:ITB",
@@ -162,7 +163,8 @@
     "L40",
     "MST",
     "TV1",
-    "CCC"
+    "CCC",
+    "CIG"
    ],
    "etf": [
     "CBOE:PAVE"
@@ -253,7 +255,9 @@
     "APH",
     "NTP",
     "VTZ",
-    "BMP"
+    "BMP",
+    "HCD",
+    "TDP"
    ],
    "etf": [
     "XLB"
@@ -540,7 +544,8 @@
     "TNH",
     "CVN",
     "DBD",
-    "JVC"
+    "JVC",
+    "OPC"
    ],
    "etf": [
     "XLV",
@@ -631,7 +636,8 @@
     "CMG",
     "FPT",
     "SAM",
-    "HVH"
+    "HVH",
+    "SGT"
    ],
    "etf": [
     "XLK"
